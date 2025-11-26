@@ -179,3 +179,16 @@ ihex_read_bytes (struct ihex_state * restrict ihex,
     }
 }
 
+
+#ifdef IHEX_USE_CALLBACKS
+ihex_bool_t ihex_data_read(struct ihex_state *ihex,
+                                  ihex_record_type_t type,
+                                  ihex_bool_t checksum_mismatch)
+                                  {
+    if(ihex->user_callback)
+    {
+        return ihex->user_callback(ihex, type, checksum_mismatch);
+    }
+    return 0;
+}
+#endif

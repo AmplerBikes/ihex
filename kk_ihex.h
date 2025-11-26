@@ -134,17 +134,6 @@ enum ihex_flags {
 };
 typedef uint8_t ihex_flags_t;
 
-typedef struct ihex_state {
-    ihex_address_t  address;
-#ifndef IHEX_DISABLE_SEGMENTS
-    ihex_segment_t  segment;
-#endif
-    ihex_flags_t    flags;
-    uint8_t         line_length;
-    uint8_t         length;
-    uint8_t         data[IHEX_LINE_MAX_LENGTH + 1];
-} kk_ihex_t;
-
 enum ihex_record_type {
     IHEX_DATA_RECORD,
     IHEX_END_OF_FILE_RECORD,
@@ -154,6 +143,23 @@ enum ihex_record_type {
     IHEX_START_LINEAR_ADDRESS_RECORD
 };
 typedef uint8_t ihex_record_type_t;
+
+typedef struct ihex_state {
+    ihex_address_t  address;
+#ifndef IHEX_DISABLE_SEGMENTS
+    ihex_segment_t  segment;
+#endif
+#ifdef IHEX_USE_CALLBACKS
+    void           *user_data;
+    ihex_bool_t   (*user_callback)(struct ihex_state *ihex,
+                                  ihex_record_type_t type,
+                                  ihex_bool_t error);
+#endif
+    ihex_flags_t    flags;
+    uint8_t         line_length;
+    uint8_t         length;
+    uint8_t         data[IHEX_LINE_MAX_LENGTH + 1];
+} kk_ihex_t;
 
 #ifndef IHEX_DISABLE_SEGMENTS
 
